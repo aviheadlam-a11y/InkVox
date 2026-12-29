@@ -1,0 +1,41 @@
+- name: Headless Plugin Host (hph)
+  # You may pin to the exact commit or the version.
+  # uses: cyrillsemenov/headless-plugin-host@09a587f0bfbe25528fc503115c0eb4748ce53af8
+  uses: cyrillsemenov/headless-plugin-host@v0.1.0
+  with:
+    # Path to the `.clap`, `.vst3`, or `.component` (AUv2) plugin bundle or binary.
+    plugin: 
+    # Optional plugin ID if the bundle contains multiple plugins.
+    plugin-id: # optional, default is 
+    # Release version tag of `hph` to download (e.g. 'latest', 'v0.1.0'), or 'source' to build from source.
+    hph-version: # optional, default is latest
+    # Optional explicit path to an existing `hph` executable.
+    hph-binary: # optional, default is 
+    # Run the 8-check automated plugin validation suite (`true` or `false`).
+    validate: # optional, default is true
+    # Number of deterministic seeded chaos/fuzz torture iterations (`0` to skip).
+    fuzz-iterations: # optional, default is 200
+    # 64-bit PRNG seed for deterministic fuzz torture reproduction.
+    fuzz-seed: # optional, default is 16045690984503098046
+    # Also fuzz `load_state()` with truncated and bit-flipped state buffers (`true` or `false`).
+    corrupt-state: # optional, default is true
+    # DSP analysis mode (`all`, `spectrum`, `bode`, `thdn`, `imd`, `rt60`, `delay`, `dynamics`, `stereo`, or `none`).
+    analyze-mode: # optional, default is all
+    # Optional space-separated `ID=VALUE` parameter overrides for analysis (e.g. `101=1500.0 102=0.5`).
+    params: # optional, default is 
+    # Capture an offscreen GUI PNG screenshot (`true` or `false`).
+    screenshot: # optional, default is true
+    # Output file path for the captured PNG screenshot.
+    screenshot-output: # optional, default is hph-artifacts/plugin-gui.png
+    # Warmup duration in milliseconds to pump timers and event loop before GUI capture.
+    screenshot-warmup-ms: # optional, default is 250
+    # Run multi-rate / multi-block DSP & GUI benchmarks (`true` or `false`).
+    bench: # optional, default is false
+    # Optional path to a declarative `.toml` regression suite file.
+    suite-file: # optional, default is 
+    # Directory where structured JSON and text reports will be written.
+    reports-dir: # optional, default is hph-artifacts
+    # Upload captured PNG screenshot and JSON/text audit reports as a GitHub Actions artifact (`true` or `false`).
+    upload-artifacts: # optional, default is true
+    # Name of the uploaded GitHub Actions artifact bundle.
+    artifact-name: # optional, default is hph-plugin-audit
